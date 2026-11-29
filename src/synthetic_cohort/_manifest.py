@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from synthetic_cohort import _additions
 from synthetic_cohort._members import SEED, read_members, state_counts
 
 
@@ -38,6 +39,7 @@ def write_manifest(generation: dict[str, Any], data_dir: Path) -> None:
     files = file_hashes(data_dir / "bundles")
     body = {
         "generation": generation,
+        "additions": _additions.entries(),
         "total_bytes": sum(f["bytes"] for f in files.values()),
         "files": files,
         "members": members_entry(data_dir / "members.json"),

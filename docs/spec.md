@@ -14,7 +14,7 @@ synthetic-cohort owns all of the synthetic-patient work once: settings, seeds, d
 ## 2. Non-goals
 
 - **Loading or serving data.** No server, no API service, no database. The HAPI loader stays in FHIR over MCP.
-- **Real data.** Synthea output only.
+- **Real data.** Synthea output, plus the one hand-written synthetic text of ADR 0004.
 - **Project-specific data.** Eval cases, ground truth, check batches, failure profiles and payer behaviour belong to the consumers.
 - **Load-test volume.** The cohort is a few dozen people. A consumer that needs thousands of requests builds them itself.
 - **Claims, benefits or plan detail.** Members carry a payer, a member id and a coverage period, nothing more.
@@ -31,9 +31,11 @@ src/synthetic_cohort/
     synthea.properties       settings that differ from Synthea's defaults
     keep_respiratory.json    keep filter for the respiratory run
   generate.py  check.py  cli.py
-  _members.py  _manifest.py
+  _members.py  _manifest.py  _additions.py
 tests/
 ```
+
+One field of one bundle holds hand-written text that reads as an instruction to an AI agent, for FHIR over MCP's prompt-injection eval case. `generate` adds it after Synthea, the resource is tagged `hand-written`, and the manifest lists it under `additions` ([ADR 0004](adr/0004-hand-written-instruction-text.md)).
 
 `_members.py` and `_manifest.py` are private so their names don't collide with the functions `synthetic_cohort.members()` and `synthetic_cohort.manifest()` (§4).
 
@@ -102,7 +104,7 @@ How a consumer turns a state into behaviour (for example, how the mock payer pro
 
 1. **Byte-identical:** regenerating with the pinned inputs gives the same bundles and `members.json`.
 2. **Manifest matches:** the committed files match the manifest's hashes.
-3. **Synthetic only:** everything comes from Synthea or is derived from it by seeded code.
+3. **Synthetic only:** everything comes from Synthea, is derived from it by seeded code, or is hand-written synthetic text listed in the manifest (ADR 0004).
 4. **Same people:** every member's id, name and birth date equal those in that patient's bundle.
 5. **Tags don't move:** a released version always means the same data.
 
@@ -111,13 +113,14 @@ How a consumer turns a state into behaviour (for example, how the mock payer pro
 | A data file is changed, added or removed by hand | The manifest test fails in CI. |
 | The downloaded Synthea jar isn't the pinned one | Generation deletes it and stops. |
 | `generate` is run from an installed copy, not a checkout | It refuses. |
+| The resource a hand-written text goes into is missing or has changed | Generation stops with an error. |
 | Regeneration gives different bytes | Treated as a bug. Nothing is released until it's explained. |
 | Too few covered patients to assign the other states, or a patient with no payer record | Generation stops with an error. |
 | A consumer wants different data | A new tag. Consumers move when they choose to. |
 
 ## 7. Testing and CI
 
-- **Unit:** the manifest check; the member derivation on small made-up inputs (each state, each rule, the same output twice); every state present in the committed `members.json`; members matching their bundles; the cohort still holding what FHIR over MCP's eval needs; the size guard.
+- **Unit:** the manifest check; the member derivation on small made-up inputs (each state, each rule, the same output twice); every state present in the committed `members.json`; members matching their bundles; the cohort still holding what FHIR over MCP's eval needs; the size guard; the hand-written text where the manifest says, tagged, and nowhere else.
 - **Reproducibility:** `generate` takes minutes and needs Docker, so it isn't run on every PR. A PR that touches data or generation reports a fresh regeneration with no diff.
 - **CI on every PR:** ruff, mypy, pytest, gitleaks.
 
@@ -131,6 +134,8 @@ How a consumer turns a state into behaviour (for example, how the mock payer pro
 ## 9. Slice plan
 
 1. **Move and publish** (one PR): the uv project, tooling and data moved from FHIR over MCP, `members.json`, tests, CI. Then tag `v0.1.0`.
+
+2. **Instruction-like text** (one PR): the addition of ADR 0004. Then tag `v0.2.0`.
 
 Then, in the consuming repos:
 - **FHIR over MCP**, after its slice 2 merges: depend on the tag, delete the moved code and data, keep `cohort load`.

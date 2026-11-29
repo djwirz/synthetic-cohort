@@ -17,6 +17,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 
+from synthetic_cohort._additions import apply as apply_additions
 from synthetic_cohort._manifest import sha256_file, write_manifest
 from synthetic_cohort._members import (
     Period,
@@ -147,6 +148,7 @@ def generate() -> None:
             subprocess.run(synthea_command(run, jar, out), check=True)  # noqa: S603 - fixed argv
             collect(run, out, bundles)
             periods += read_periods(out / "csv")
+        apply_additions(bundles)
         members = derive_members(read_patients(bundles), periods, reference)
         write_members(members, reference, staged / "members.json")
         write_manifest(

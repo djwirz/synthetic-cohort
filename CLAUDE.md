@@ -18,7 +18,7 @@ Check a change with `uv run ruff check`, `uv run ruff format --check`, `uv run m
 - Built with Claude Code. Note real mistakes in PR descriptions.
 
 ## Constraints
-- Never employer code, data or names beyond what's public. Synthetic data only (Synthea).
+- Never employer code, data or names beyond what's public. Synthetic data only (Synthea, plus ADR 0004's hand-written text).
 - Python 3.12 with uv, ruff, mypy (strict) and pytest. No runtime dependencies (ADR 0002).
 - Free tiers only. Nothing here needs hosting.
 - Secrets never in the repo, logs or PR text.
@@ -27,6 +27,6 @@ Check a change with `uv run ruff check`, `uv run ruff format --check`, `uv run m
 ## Invariants (spec §6): never break these
 1. **Byte-identical:** regenerating with the pinned inputs gives the same bundles and `members.json`.
 2. **Manifest matches:** the committed files match the manifest's hashes.
-3. **Synthetic only:** everything comes from Synthea or is derived from it by seeded code.
+3. **Synthetic only:** everything comes from Synthea, is derived from it by seeded code, or is hand-written synthetic text listed in the manifest (ADR 0004).
 4. **Same people:** every member's id, name and birth date equal those in that patient's bundle.
 5. **Tags don't move:** a released version always means the same data.
