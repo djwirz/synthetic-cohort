@@ -34,9 +34,11 @@ In `src/synthetic_cohort/data/`:
 |---|---|
 | `bundles/` | `general-*` and `resp-*` patient bundles, plus each run's hospital and practitioner bundles |
 | `members.json` | one coverage entry per patient |
-| `manifest.json` | how the data was made, and the sha256 of each generated file. A test checks them. |
+| `manifest.json` | how the data was made, the sha256 of each generated file (a test checks them), and the hand-written `additions` |
 | `synthea.properties` | Synthea settings that differ from its defaults |
 | `keep_respiratory.json` | the keep filter for the respiratory run: active asthma or COPD |
+
+**One field is hand-written, not Synthea's** (from `v0.2.0`): the dosage text of one medication request reads as an instruction to an AI agent, so a consumer can test that its agent treats records as data. The resource is tagged `hand-written`, and `manifest()["additions"]` says where it is ([ADR 0004](docs/adr/0004-hand-written-instruction-text.md)).
 
 The settings were moved byte for byte from fhir-over-mcp, so the ADR numbers in their comments are [that repo's](https://github.com/djwirz/fhir-over-mcp/tree/main/docs/adr).
 
@@ -54,4 +56,4 @@ Used by (planned):
 - [fhir-over-mcp](https://github.com/djwirz/fhir-over-mcp): the bundles, as FHIR server data and eval ground truth.
 - coverage-check: `members.json`, the members behind its mock payer and its check batches.
 
-Synthetic data only. No real patient, member or payer data. Insurer names in the data come from Synthea's built-in payer list; the members, plans and coverage are made up.
+Synthetic data only: Synthea's output and that one hand-written sentence. No real patient, member or payer data. Insurer names in the data come from Synthea's built-in payer list; the members, plans and coverage are made up.
