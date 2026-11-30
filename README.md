@@ -2,14 +2,14 @@
 
 One shared set of synthetic patients for several projects: FHIR R4 bundles generated with Synthea, a manifest of their hashes, a `members.json` saying what a payer would know about each patient's coverage, and the tooling that generates and checks them. The same inputs give the same bytes.
 
-**Status:** released as `v0.1.0`. Design: [docs/spec.md](docs/spec.md) and [docs/adr/](docs/adr/).
+**Status:** released as `v0.2.0`. Design: [docs/spec.md](docs/spec.md) and [docs/adr/](docs/adr/).
 
 ## Use it
 
 Add it pinned to a tag:
 
 ```bash
-uv add "synthetic-cohort @ git+https://github.com/djwirz/synthetic-cohort" --tag v0.1.0
+uv add "synthetic-cohort @ git+https://github.com/djwirz/synthetic-cohort" --tag v0.2.0
 ```
 
 | Name | Gives |
