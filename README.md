@@ -52,8 +52,8 @@ uv run synthetic-cohort generate
 
 This downloads the Synthea jar once to `.cache/` and checks its sha256, runs Synthea in a pinned JRE container (no local Java needed), and replaces the bundles, `members.json` and `manifest.json`. A data change is a new version ([ADR 0002](docs/adr/0002-one-shared-cohort-repo.md)).
 
-Used by (planned):
+Used by, each installing it from a pinned tag:
 - [fhir-over-mcp](https://github.com/djwirz/fhir-over-mcp): the bundles, as FHIR server data and eval ground truth.
-- coverage-check: `members.json`, the members behind its mock payer and its check batches.
+- [coverage-check](https://github.com/djwirz/coverage-check): `members.json`, the members behind its mock payer and its check batches.
 
 Synthetic data only: Synthea's output and that one hand-written sentence. No real patient, member or payer data. Insurer names in the data come from Synthea's built-in payer list; the members, plans and coverage are made up.
