@@ -27,11 +27,12 @@ src/synthetic_cohort/
   data/
     bundles/                 FHIR R4 transaction bundles
     members.json             one entry per patient (§5)
+    inhalers.json            a controller and a rescue inhaler per respiratory patient (§5a)
     manifest.json            generation settings and a sha256 of every data file
     synthea.properties       settings that differ from Synthea's defaults
     keep_respiratory.json    keep filter for the respiratory run
   generate.py  check.py  cli.py
-  _members.py  _manifest.py  _additions.py
+  _members.py  _inhalers.py  _manifest.py  _additions.py
 tests/
 ```
 
@@ -53,6 +54,7 @@ The bundles are FHIR over MCP's, moved unchanged: Synthea v4.0.0 run in a pinned
 | `synthetic_cohort.manifest()` | the parsed manifest |
 | `synthetic_cohort.patients()` | each patient's Synthea id, name, birth date and bundle path |
 | `synthetic_cohort.members()` | the parsed `members.json` entries |
+| `synthetic_cohort.inhalers()` | the parsed `inhalers.json` entries |
 | `synthetic_cohort.check` | `check`, `summarise_bundle`, `ASTHMA_CODES`, `COPD_CODES`, as FHIR over MCP uses them today |
 
 **CLI:**
@@ -100,12 +102,41 @@ Every patient has one entry. There are a handful (four) of each state other than
 
 How a consumer turns a state into behaviour (for example, how the mock payer produces a second match) is its own business.
 
+## 5a. inhalers.json
+
+For each of the 20 respiratory-run patients, one controller and one rescue inhaler a sensor could attach to, because the bundles can't say (only four patients have both as an MDI or dry-powder inhaler, and no inhaler prescription has a usable schedule). late-sync's simulator reads it. The design and why: ADR 0005.
+
+```json
+{
+  "reference_date": "2026-11-01",
+  "seed": 5511,
+  "regimens": { "<RxNorm code>": { "basis": "label | invented", "note": "<what the regimen is from>" } },
+  "inhalers": [
+    {
+      "patient_id": "<Synthea UUID>",
+      "role": "controller | rescue",
+      "rxnorm": "<RxNorm code>",
+      "display": "<Synthea's text for the code>",
+      "form": "mdi | dpi",
+      "puffs_per_dose": 2,
+      "doses_per_day": 2,
+      "source": "synthea | assigned"
+    }
+  ]
+}
+```
+
+- 40 entries. `source` says whether the product is an active prescription in the patient's bundle (`synthea`) or was chosen by this repo's code (`assigned`): 17 of 20 controllers and 5 of 20 rescue inhalers are Synthea's.
+- Puffs and doses per day are always assigned; `regimens` says whether each product's comes from public labelling or is invented.
+- A rescue inhaler's `doses_per_day` is `null`: it is as-needed, and how often it is used is the consumer's business.
+- Derived from the committed bundles and a seed, so it needs no Synthea run.
+
 ## 6. Invariants and failure modes
 
 1. **Byte-identical:** regenerating with the pinned inputs gives the same bundles and `members.json`.
 2. **Manifest matches:** the committed files match the manifest's hashes.
 3. **Synthetic only:** everything comes from Synthea, is derived from it by seeded code, or is hand-written synthetic text listed in the manifest (ADR 0004).
-4. **Same people:** every member's id, name and birth date equal those in that patient's bundle.
+4. **Same people:** every member's id, name and birth date equal those in that patient's bundle, and every inhaler's patient is a respiratory-run patient in the bundles.
 5. **Tags don't move:** a released version always means the same data.
 
 | Failure | What happens |
@@ -120,7 +151,7 @@ How a consumer turns a state into behaviour (for example, how the mock payer pro
 
 ## 7. Testing and CI
 
-- **Unit:** the manifest check; the member derivation on small made-up inputs (each state, each rule, the same output twice); every state present in the committed `members.json`; members matching their bundles; the cohort still holding what FHIR over MCP's eval needs; the size guard; the hand-written text where the manifest says, tagged, and nowhere else.
+- **Unit:** the manifest check; the member derivation on small made-up inputs (each state, each rule, the same output twice); every state present in the committed `members.json`; members matching their bundles; `inhalers.json` equal to a fresh derivation from the bundles, with the bundles and `members.json` still equal to their `v0.2.0` hashes; the cohort still holding what FHIR over MCP's eval needs; the size guard; the hand-written text where the manifest says, tagged, and nowhere else.
 - **Reproducibility:** `generate` takes minutes and needs Docker, so it isn't run on every PR. A PR that touches data or generation reports a fresh regeneration with no diff.
 - **CI on every PR:** ruff, mypy, pytest, gitleaks.
 
@@ -136,6 +167,8 @@ How a consumer turns a state into behaviour (for example, how the mock payer pro
 1. **Move and publish** (one PR): the uv project, tooling and data moved from FHIR over MCP, `members.json`, tests, CI. Then tag `v0.1.0`.
 
 2. **Instruction-like text** (one PR): the addition of ADR 0004. Then tag `v0.2.0`.
+
+3. **Inhalers** (one PR): `inhalers.json` and `inhalers()` (ADR 0005) for late-sync. Then tag `v0.3.0`.
 
 Then, in the consuming repos:
 - **FHIR over MCP**, after its slice 2 merges: depend on the tag, delete the moved code and data, keep `cohort load`.

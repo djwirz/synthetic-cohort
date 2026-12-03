@@ -1,0 +1,432 @@
+{
+  "reference_date": "2026-11-01",
+  "seed": 5511,
+  "regimens": {
+    "1998772": {
+      "basis": "label",
+      "note": "Beclomethasone breath-actuated: 1 inhalation (80 mcg) twice daily."
+    },
+    "745752": {
+      "basis": "label",
+      "note": "Albuterol HFA: 2 inhalations every 4 to 6 hours as needed."
+    },
+    "859088": {
+      "basis": "label",
+      "note": "Albuterol HFA: 2 inhalations every 4 to 6 hours as needed."
+    },
+    "895996": {
+      "basis": "label",
+      "note": "Fluticasone propionate HFA: 2 puffs (88 mcg) twice daily."
+    },
+    "896001": {
+      "basis": "label",
+      "note": "Fluticasone propionate HFA: twice daily; 2 puffs is within the labelled range."
+    },
+    "896209": {
+      "basis": "label",
+      "note": "Fluticasone propionate / salmeterol Diskus: 1 inhalation twice daily."
+    }
+  },
+  "inhalers": [
+    {
+      "patient_id": "1b8464be-e7ab-03a6-1a44-8c7457e297c2",
+      "role": "controller",
+      "rxnorm": "896209",
+      "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+      "form": "dpi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "1b8464be-e7ab-03a6-1a44-8c7457e297c2",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "2b89536b-43a7-9ebb-c484-224620223652",
+      "role": "controller",
+      "rxnorm": "896209",
+      "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+      "form": "dpi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "2b89536b-43a7-9ebb-c484-224620223652",
+      "role": "rescue",
+      "rxnorm": "859088",
+      "display": "NDA020983 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [Ventolin]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "339b80d0-298c-2361-383d-0519de583e22",
+      "role": "controller",
+      "rxnorm": "895996",
+      "display": "120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "339b80d0-298c-2361-383d-0519de583e22",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "3a80dc37-d20a-4a7b-fb85-d071f061e2ab",
+      "role": "controller",
+      "rxnorm": "896209",
+      "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+      "form": "dpi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "3a80dc37-d20a-4a7b-fb85-d071f061e2ab",
+      "role": "rescue",
+      "rxnorm": "859088",
+      "display": "NDA020983 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [Ventolin]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "41b93c2f-0d7e-b679-b7a8-98d62e9ece54",
+      "role": "controller",
+      "rxnorm": "896209",
+      "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+      "form": "dpi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "41b93c2f-0d7e-b679-b7a8-98d62e9ece54",
+      "role": "rescue",
+      "rxnorm": "859088",
+      "display": "NDA020983 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [Ventolin]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "5026c09f-b778-4375-a60e-ec3cb767e2b9",
+      "role": "controller",
+      "rxnorm": "896001",
+      "display": "120 ACTUAT fluticasone propionate 0.11 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "5026c09f-b778-4375-a60e-ec3cb767e2b9",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "5d806c1f-cc6a-a1f0-441b-bac31a90321e",
+      "role": "controller",
+      "rxnorm": "896209",
+      "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+      "form": "dpi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "5d806c1f-cc6a-a1f0-441b-bac31a90321e",
+      "role": "rescue",
+      "rxnorm": "859088",
+      "display": "NDA020983 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [Ventolin]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "6d59c09e-57b0-171c-063a-93c29d31e190",
+      "role": "controller",
+      "rxnorm": "896209",
+      "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+      "form": "dpi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "6d59c09e-57b0-171c-063a-93c29d31e190",
+      "role": "rescue",
+      "rxnorm": "859088",
+      "display": "NDA020983 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [Ventolin]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "6fb2a51e-fae8-eea6-d879-27fe6dc70a35",
+      "role": "controller",
+      "rxnorm": "896209",
+      "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+      "form": "dpi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "6fb2a51e-fae8-eea6-d879-27fe6dc70a35",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "714e0bac-10f3-1a43-8fd2-85ac47fb34f7",
+      "role": "controller",
+      "rxnorm": "1998772",
+      "display": "Breath-Actuated 120 ACTUAT beclomethasone dipropionate 0.08 MG/ACTUAT Metered Dose Inhaler [Qvar]",
+      "form": "mdi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "714e0bac-10f3-1a43-8fd2-85ac47fb34f7",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "7838a42f-5677-d482-c27f-3ea705ad3541",
+      "role": "controller",
+      "rxnorm": "896209",
+      "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+      "form": "dpi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "7838a42f-5677-d482-c27f-3ea705ad3541",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "a2c58cb0-f6a9-0d66-4769-e4db5c9ee0a5",
+      "role": "controller",
+      "rxnorm": "896209",
+      "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+      "form": "dpi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "a2c58cb0-f6a9-0d66-4769-e4db5c9ee0a5",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "abf523c9-3ff5-61a6-f2c7-d85a8be97a82",
+      "role": "controller",
+      "rxnorm": "895996",
+      "display": "120 ACTUAT fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "abf523c9-3ff5-61a6-f2c7-d85a8be97a82",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "c1e4023a-bd76-a6d0-9adc-081333f2705a",
+      "role": "controller",
+      "rxnorm": "896001",
+      "display": "120 ACTUAT fluticasone propionate 0.11 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "c1e4023a-bd76-a6d0-9adc-081333f2705a",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "c7d535d8-0af4-14c7-f822-1d19b4bbad03",
+      "role": "controller",
+      "rxnorm": "896209",
+      "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+      "form": "dpi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "c7d535d8-0af4-14c7-f822-1d19b4bbad03",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "d73c857e-0448-0e16-e88e-cee9980c233f",
+      "role": "controller",
+      "rxnorm": "1998772",
+      "display": "Breath-Actuated 120 ACTUAT beclomethasone dipropionate 0.08 MG/ACTUAT Metered Dose Inhaler [Qvar]",
+      "form": "mdi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "d73c857e-0448-0e16-e88e-cee9980c233f",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "ec4d0285-f3ec-90cf-9b68-544982adeacd",
+      "role": "controller",
+      "rxnorm": "896209",
+      "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+      "form": "dpi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "ec4d0285-f3ec-90cf-9b68-544982adeacd",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "f21c4f2e-dcb5-1fd1-03df-1718aad3d924",
+      "role": "controller",
+      "rxnorm": "896001",
+      "display": "120 ACTUAT fluticasone propionate 0.11 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "f21c4f2e-dcb5-1fd1-03df-1718aad3d924",
+      "role": "rescue",
+      "rxnorm": "859088",
+      "display": "NDA020983 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [Ventolin]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "f7108d4c-417f-abac-6054-88b60d65fe79",
+      "role": "controller",
+      "rxnorm": "896209",
+      "display": "60 ACTUAT Fluticasone propionate 0.25 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler",
+      "form": "dpi",
+      "puffs_per_dose": 1,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "f7108d4c-417f-abac-6054-88b60d65fe79",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    },
+    {
+      "patient_id": "ff3da156-d59b-373a-540b-072bf70ae8f0",
+      "role": "controller",
+      "rxnorm": "896001",
+      "display": "120 ACTUAT fluticasone propionate 0.11 MG/ACTUAT Metered Dose Inhaler [Flovent]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": 2,
+      "source": "synthea"
+    },
+    {
+      "patient_id": "ff3da156-d59b-373a-540b-072bf70ae8f0",
+      "role": "rescue",
+      "rxnorm": "745752",
+      "display": "NDA021457 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler [ProAir]",
+      "form": "mdi",
+      "puffs_per_dose": 2,
+      "doses_per_day": null,
+      "source": "assigned"
+    }
+  ]
+}

@@ -26,6 +26,7 @@ def test_data_holds_nothing_the_manifest_does_not_cover() -> None:
     expected = {f"bundles/{name}" for name in synthetic_cohort.manifest()["files"]} | {
         "manifest.json",
         "members.json",
+        "inhalers.json",
         PROPERTIES.name,
         KEEP_MODULE.name,
     }
