@@ -64,7 +64,7 @@ The bundles are FHIR over MCP's, moved unchanged: Synthea v4.0.0 run in a pinned
 **As a dependency**, pinned to a tag:
 
 ```bash
-uv add "synthetic-cohort @ git+https://github.com/djwirz/synthetic-cohort" --tag v0.2.0
+uv add "synthetic-cohort @ git+https://github.com/djwirz/synthetic-cohort" --tag v0.3.0
 ```
 
 ## 5. members.json
