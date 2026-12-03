@@ -2,14 +2,14 @@
 
 One shared set of synthetic patients for several projects: FHIR R4 bundles generated with Synthea, a manifest of their hashes, a `members.json` saying what a payer would know about each patient's coverage, and the tooling that generates and checks them. The same inputs give the same bytes (what that means, and what CI checks, is under [Same bytes](#same-bytes)).
 
-**Status:** released as `v0.2.0`. Design: [docs/spec.md](docs/spec.md) and [docs/adr/](docs/adr/).
+**Status:** released as `v0.3.0`. Design: [docs/spec.md](docs/spec.md) and [docs/adr/](docs/adr/).
 
 ## Use it
 
 Add it pinned to a tag:
 
 ```bash
-uv add "synthetic-cohort @ git+https://github.com/djwirz/synthetic-cohort" --tag v0.2.0
+uv add "synthetic-cohort @ git+https://github.com/djwirz/synthetic-cohort" --tag v0.3.0
 ```
 
 | Name | Gives |
@@ -35,7 +35,7 @@ In `src/synthetic_cohort/data/`:
 |---|---|
 | `bundles/` | `general-*` and `resp-*` patient bundles, plus each run's hospital and practitioner bundles |
 | `members.json` | one coverage entry per patient |
-| `inhalers.json` | a controller and a rescue inhaler for each of the 20 respiratory patients, for late-sync (unreleased: `v0.3.0`) |
+| `inhalers.json` | a controller and a rescue inhaler for each of the 20 respiratory patients, for late-sync (from `v0.3.0`) |
 | `manifest.json` | how the data was made, the sha256 of each generated file (a test checks them), and the hand-written `additions` |
 | `synthea.properties` | Synthea settings that differ from its defaults |
 | `keep_respiratory.json` | the keep filter for the respiratory run: active asthma or COPD |
