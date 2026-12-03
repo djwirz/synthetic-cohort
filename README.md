@@ -1,6 +1,6 @@
 # synthetic-cohort
 
-One shared set of synthetic patients for several projects: FHIR R4 bundles generated with Synthea, a manifest of their hashes, a `members.json` saying what a payer would know about each patient's coverage, and the tooling that generates and checks them. The same inputs give the same bytes.
+One shared set of synthetic patients for several projects: FHIR R4 bundles generated with Synthea, a manifest of their hashes, a `members.json` saying what a payer would know about each patient's coverage, and the tooling that generates and checks them. The same inputs give the same bytes (what that means, and what CI checks, is under [Same bytes](#same-bytes)).
 
 **Status:** released as `v0.2.0`. Design: [docs/spec.md](docs/spec.md) and [docs/adr/](docs/adr/).
 
@@ -42,6 +42,10 @@ In `src/synthetic_cohort/data/`:
 
 The settings were moved byte for byte from fhir-over-mcp, so the ADR numbers in their comments are [that repo's](https://github.com/djwirz/fhir-over-mcp/tree/main/docs/adr).
 
+## Same bytes
+
+Regenerating with the pinned inputs (the Synthea jar, its settings, the seeds) is meant to give the same bundles, `members.json` and manifest. CI does not do that. In CI, `uv run pytest` checks that the committed files match the sha256 hashes in `manifest.json`, so a changed or edited file fails. Regeneration needs Docker and the Synthea jar, is run by hand, and is not run in CI.
+
 ## Regenerate it (only to change the data)
 
 From a checkout, with Docker running:
@@ -52,8 +56,8 @@ uv run synthetic-cohort generate
 
 This downloads the Synthea jar once to `.cache/` and checks its sha256, runs Synthea in a pinned JRE container (no local Java needed), and replaces the bundles, `members.json` and `manifest.json`. A data change is a new version ([ADR 0002](docs/adr/0002-one-shared-cohort-repo.md)).
 
-Used by (planned):
+Used by (both install tag `v0.2.0`):
 - [fhir-over-mcp](https://github.com/djwirz/fhir-over-mcp): the bundles, as FHIR server data and eval ground truth.
-- coverage-check: `members.json`, the members behind its mock payer and its check batches.
+- [coverage-check](https://github.com/djwirz/coverage-check): `members.json`, the members behind its mock payer and its check batches.
 
-Synthetic data only: Synthea's output and that one hand-written sentence. No real patient, member or payer data. Insurer names in the data come from Synthea's built-in payer list; the members, plans and coverage are made up.
+Synthetic data only: Synthea's output and that one hand-written sentence. No real patient, member or payer data. The SSN-shaped values in the bundles all start with `999`, the reserved range Synthea uses for fake numbers; that range is never issued as a real SSN. Insurer names in the data come from Synthea's built-in payer list; the members, plans and coverage are made up.
