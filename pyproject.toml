@@ -1,6 +1,6 @@
 [project]
 name = "synthetic-cohort"
-version = "0.2.0"
+version = "0.3.0"
 description = "One reproducible set of synthetic patients: Synthea FHIR bundles and their coverage states."
 readme = "README.md"
 requires-python = "==3.12.*"

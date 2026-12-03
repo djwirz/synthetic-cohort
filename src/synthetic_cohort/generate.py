@@ -18,6 +18,7 @@ from datetime import datetime
 from pathlib import Path
 
 from synthetic_cohort._additions import apply as apply_additions
+from synthetic_cohort._inhalers import derive_inhalers, write_inhalers
 from synthetic_cohort._manifest import sha256_file, write_manifest
 from synthetic_cohort._members import (
     Period,
@@ -151,6 +152,7 @@ def generate() -> None:
         apply_additions(bundles)
         members = derive_members(read_patients(bundles), periods, reference)
         write_members(members, reference, staged / "members.json")
+        write_inhalers(derive_inhalers(bundles), reference, staged / "inhalers.json")
         write_manifest(
             {
                 "synthea_version": SYNTHEA_VERSION,
@@ -166,5 +168,5 @@ def generate() -> None:
         )
         shutil.rmtree(DATA_DIR / "bundles", ignore_errors=True)
         shutil.copytree(bundles, DATA_DIR / "bundles")
-        for name in ("members.json", "manifest.json"):
+        for name in ("members.json", "inhalers.json", "manifest.json"):
             shutil.copyfile(staged / name, DATA_DIR / name)

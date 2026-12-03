@@ -18,6 +18,7 @@ uv add "synthetic-cohort @ git+https://github.com/djwirz/synthetic-cohort" --tag
 | `synthetic_cohort.manifest()` | how the data was made, and its hashes |
 | `synthetic_cohort.patients()` | each patient's id, name, birth date and bundle path |
 | `synthetic_cohort.members()` | each patient's payer, member id, coverage period and state ([spec §5](docs/spec.md#5-membersjson)) |
+| `synthetic_cohort.inhalers()` | a controller and a rescue inhaler for each respiratory patient: RxNorm code, form, puffs per dose, doses per day, and whether the product is Synthea's or assigned ([spec §5a](docs/spec.md#5a-inhalersjson)) |
 | `synthetic_cohort.check` | `check`, `summarise_bundle`, `ASTHMA_CODES`, `COPD_CODES` |
 
 See what the cohort contains (from a checkout, or a project that depends on it):
@@ -34,6 +35,7 @@ In `src/synthetic_cohort/data/`:
 |---|---|
 | `bundles/` | `general-*` and `resp-*` patient bundles, plus each run's hospital and practitioner bundles |
 | `members.json` | one coverage entry per patient |
+| `inhalers.json` | a controller and a rescue inhaler for each of the 20 respiratory patients, for late-sync (unreleased: `v0.3.0`) |
 | `manifest.json` | how the data was made, the sha256 of each generated file (a test checks them), and the hand-written `additions` |
 | `synthea.properties` | Synthea settings that differ from its defaults |
 | `keep_respiratory.json` | the keep filter for the respiratory run: active asthma or COPD |

@@ -12,6 +12,9 @@ from pathlib import Path
 from typing import Any
 
 from synthetic_cohort import _additions
+from synthetic_cohort._inhalers import SEED as INHALER_SEED
+from synthetic_cohort._inhalers import counts as inhaler_counts
+from synthetic_cohort._inhalers import read_inhalers
 from synthetic_cohort._members import SEED, read_members, state_counts
 
 
@@ -35,6 +38,14 @@ def members_entry(path: Path) -> dict[str, Any]:
     return {"seed": SEED, "counts": state_counts(members), "sha256": sha256_file(path)}
 
 
+def inhalers_entry(path: Path) -> dict[str, Any]:
+    return {
+        "seed": INHALER_SEED,
+        "counts": inhaler_counts(read_inhalers(path)),
+        "sha256": sha256_file(path),
+    }
+
+
 def write_manifest(generation: dict[str, Any], data_dir: Path) -> None:
     files = file_hashes(data_dir / "bundles")
     body = {
@@ -43,6 +54,7 @@ def write_manifest(generation: dict[str, Any], data_dir: Path) -> None:
         "total_bytes": sum(f["bytes"] for f in files.values()),
         "files": files,
         "members": members_entry(data_dir / "members.json"),
+        "inhalers": inhalers_entry(data_dir / "inhalers.json"),
     }
     (data_dir / "manifest.json").write_text(json.dumps(body, indent=2, sort_keys=True) + "\n")
 
