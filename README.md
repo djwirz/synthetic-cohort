@@ -58,8 +58,10 @@ uv run synthetic-cohort generate
 
 This downloads the Synthea jar once to `.cache/` and checks its sha256, runs Synthea in a pinned JRE container (no local Java needed), and replaces the bundles, `members.json` and `manifest.json`. A data change is a new version ([ADR 0002](docs/adr/0002-one-shared-cohort-repo.md)).
 
-Used by (both install tag `v0.2.0`):
-- [fhir-over-mcp](https://github.com/djwirz/fhir-over-mcp): the bundles, as FHIR server data and eval ground truth.
-- [coverage-check](https://github.com/djwirz/coverage-check): `members.json`, the members behind its mock payer and its check batches.
+Used by (each installs a pinned tag, and moves to a new one when it needs to):
+- [fhir-over-mcp](https://github.com/djwirz/fhir-over-mcp) (`v0.2.0`): the bundles, as FHIR server data and eval ground truth.
+- [coverage-check](https://github.com/djwirz/coverage-check) (`v0.2.0`): `members.json`, the members behind its mock payer and its check batches.
+- [late-sync](https://github.com/djwirz/late-sync) (`v0.3.0`): `inhalers.json` and the respiratory patients, as the people its sensor events belong to.
+- [respiratory-view](https://github.com/djwirz/respiratory-view) (`v0.2.0`): the synthetic patients it shows.
 
 Synthetic data only: Synthea's output and that one hand-written sentence. No real patient, member or payer data. The SSN-shaped values in the bundles all start with `999`, the reserved range Synthea uses for fake numbers; that range is never issued as a real SSN. Insurer names in the data come from Synthea's built-in payer list; the members, plans and coverage are made up.
