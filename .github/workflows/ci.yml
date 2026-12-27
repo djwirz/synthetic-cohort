@@ -39,3 +39,21 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_CONFIG: .gitleaks.toml
+
+  # The one check the night-shift runner and the ruleset read. Keep the two jobs
+  # above under their own names; this job only summarises them.
+  ci-required:
+    name: CI required
+    if: always()
+    needs: [checks, gitleaks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Fail if any needed job failed or was cancelled
+        run: |
+          echo "needed results: ${NEEDS}"
+          if echo "${NEEDS}" | grep -E -q '"result": "(failure|cancelled)"'; then exit 1; fi
+        env:
+          NEEDS: ${{ toJSON(needs) }}
