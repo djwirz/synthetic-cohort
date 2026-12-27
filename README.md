@@ -48,6 +48,27 @@ The settings were moved byte for byte from fhir-over-mcp, so the ADR numbers in 
 
 Regenerating with the pinned inputs (the Synthea jar, its settings, the seeds) is meant to give the same bundles, `members.json` and manifest. CI does not do that. In CI, `uv run pytest` checks that the committed files match the sha256 hashes in `manifest.json`, so a changed or edited file fails. Regeneration needs Docker and the Synthea jar, is run by hand, and is not run in CI.
 
+## Non-Python use
+
+A Java service, or anything else that is not Python, takes the data as a release package: one `.tar.gz` of `bundles/`, `members.json` and `manifest.json`, with a `.sha256` file beside it. `inhalers.json` is not in it.
+
+Build it from a checkout (the files are named for the version in `pyproject.toml`):
+
+```bash
+uv run synthetic-cohort pack --out dist
+```
+
+This writes `dist/synthetic-cohort-<version>.tar.gz` and `dist/synthetic-cohort-<version>.tar.gz.sha256`, for example `synthetic-cohort-0.3.0.tar.gz`. The same data gives the same bytes: entries are sorted, owner, group and mtime are fixed, and the gzip header carries no name or time. (The compressed bytes also depend on the zlib that Python links, so compare checksums between builds from the same Python.) Packing needs no Docker and changes no data.
+
+To consume it, download both files from wherever the release is published (the GitHub Release of that version, once Dan has made it), then check the checksum before unpacking:
+
+```bash
+sha256sum -c synthetic-cohort-0.3.0.tar.gz.sha256   # macOS: shasum -a 256 -c ...
+tar -xzf synthetic-cohort-0.3.0.tar.gz
+```
+
+The checksum file is in `sha256sum` format (`<hash>  <file name>`). In Java, compute SHA-256 of the `.tar.gz` (`MessageDigest.getInstance("SHA-256")`) and compare it with the first field. Unpacking gives one folder, `synthetic-cohort-0.3.0/`, holding `bundles/`, `members.json` and `manifest.json`. For each bundle, `manifest.json` lists the sha256 and size under `files`, and `members` has the hash of `members.json`, so a consumer can check the files too. Pin the version, as Python consumers pin a tag: a released version always means the same data.
+
 ## Regenerate it (only to change the data)
 
 From a checkout, with Docker running:
