@@ -1,9 +1,10 @@
-"""Command line: `synthetic-cohort check` and `synthetic-cohort generate`."""
+"""Command line: `synthetic-cohort check`, `generate` and `pack`."""
 
 from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 from synthetic_cohort._members import read_members, state_counts
 from synthetic_cohort._paths import MEMBERS
@@ -25,6 +26,14 @@ def _generate() -> int:
     return _check()
 
 
+def _pack(out: Path) -> int:
+    from synthetic_cohort.pack import pack
+
+    for path in pack(out):
+        print(path)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="synthetic-cohort")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -34,7 +43,15 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("generate", help="rebuild the data (Docker, repo checkout)").set_defaults(
         func=_generate
     )
-    result: int = parser.parse_args(argv).func()
+    pack_parser = commands.add_parser(
+        "pack", help="build the .tar.gz and .sha256 for consumers that are not Python"
+    )
+    pack_parser.add_argument(
+        "--out", type=Path, default=Path("dist"), help="folder (default: dist)"
+    )
+    pack_parser.set_defaults(func=lambda args: _pack(args.out))
+    args = parser.parse_args(argv)
+    result: int = args.func(args) if args.command == "pack" else args.func()
     return result
 
 
