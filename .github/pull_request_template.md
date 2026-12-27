@@ -1,5 +1,9 @@
 ## What and why
 
+Slice: closes #
+Needs Dan for: <!-- or "nothing" -->
+Review size: <!-- small, medium or large, in words -->
+
 ## Decisions
 <!-- New or changed ADRs, or "none" -->
 
